@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Furry Sound Translator</title>
+<title>Furry Sound Translator & Decoder</title>
 <style>
   body {
     margin: 0;
@@ -34,7 +34,7 @@
   }
   textarea {
     width: 100%;
-    min-height: 120px;
+    min-height: 100px;
     padding: 10px;
     border-radius: 10px;
     border: none;
@@ -45,7 +45,7 @@
     background: rgba(255,255,255,0.05);
     padding: 12px;
     border-radius: 10px;
-    min-height: 120px;
+    min-height: 100px;
     margin-top: 12px;
     white-space: pre-wrap;
   }
@@ -75,21 +75,22 @@
 <body>
 
 <header>
-  <h1>Furry Sound Translator 🐾</h1>
-  <p>Type normal text, get cute furry sounds!</p>
+  <h1>Furry Sound Translator & Decoder 🐾</h1>
+  <p>Convert normal text → furry sounds and back!</p>
 </header>
 
 <div class="container">
-  <label for="input">Enter Text</label>
-  <textarea id="input" placeholder="Type something like: Hello friend!"></textarea>
+  <label for="input">Enter Text or Furry Sounds</label>
+  <textarea id="input" placeholder="Type normal text or furry sounds..."></textarea>
 
   <div class="buttons">
-    <button id="translateBtn">Translate</button>
+    <button id="translateBtn">Translate → Furry</button>
+    <button id="decodeBtn">Decode → Normal</button>
     <button id="copyBtn">Copy Output</button>
     <button id="clearBtn">Clear</button>
   </div>
 
-  <label>Furry Sound Output</label>
+  <label>Output</label>
   <div id="output" class="output"></div>
 </div>
 
@@ -101,12 +102,29 @@
 const inputEl = document.getElementById('input');
 const outputEl = document.getElementById('output');
 const translateBtn = document.getElementById('translateBtn');
+const decodeBtn = document.getElementById('decodeBtn');
 const copyBtn = document.getElementById('copyBtn');
 const clearBtn = document.getElementById('clearBtn');
+
+// Furry sound mappings
+const map = {
+  A:'frauuu', B:'brrp', C:'ckrr', D:'drrr', E:'meeeh', F:'fff~', G:'gruu',
+  H:'haa~', I:'iiiii~', J:'jruu', K:'kraa', L:'lllu~', M:'mrrp', N:'nnya',
+  O:'owuuu', P:'pwup', Q:'quuu~', R:'rrrau', S:'sssu~', T:'tchi', U:'uwuuuu',
+  V:'vrru', W:'wuff', X:'ksuu', Y:'yiiip', Z:'zzzuu'
+};
+
+// Reverse map for decoding
+const reverseMap = Object.fromEntries(Object.entries(map).map(([k,v])=>[v,k]));
 
 translateBtn.addEventListener('click', ()=> {
   const text = inputEl.value;
   outputEl.textContent = translateToFurry(text);
+});
+
+decodeBtn.addEventListener('click', ()=> {
+  const text = inputEl.value;
+  outputEl.textContent = decodeFurry(text);
 });
 
 copyBtn.addEventListener('click', ()=> {
@@ -124,20 +142,30 @@ clearBtn.addEventListener('click', ()=> {
 
 function translateToFurry(text){
   if(!text) return '';
-  const map = {
-    A:'frauuu', B:'brrp', C:'ckrr', D:'drrr', E:'meeeh', F:'fff~', G:'gruu',
-    H:'haa~', I:'iiiii~', J:'jruu', K:'kraa', L:'lllu~', M:'mrrp', N:'nnya',
-    O:'owuuu', P:'pwup', Q:'quuu~', R:'rrrau', S:'sssu~', T:'tchi', U:'uwuuuu',
-    V:'vrru', W:'wuff', X:'ksuu', Y:'yiiip', Z:'zzzuu'
-  };
   let output = '';
   for(const char of text.toUpperCase()){
     if(map[char]) output += map[char] + ' ';
-    else output += char; // keep spaces/punctuation
+    else output += char;
   }
   return output.trim();
 }
+
+function decodeFurry(text){
+  if(!text) return '';
+  let output = '';
+  // split by spaces
+  const words = text.split(/\s+/);
+  for(const w of words){
+    if(reverseMap[w]) output += reverseMap[w];
+    else output += w; // keep punctuation/spaces
+  }
+  return output;
+}
 </script>
+  <footer>
+  Made with 🐾 for all furry enthusiasts <br>
+  © FurryZone
+</footer>
 
 </body>
 </html>
