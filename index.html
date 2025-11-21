@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Furry Sound Translator</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #0d0d0d, #1a1a2e);
+    color: #fff;
+  }
+  header {
+    text-align: center;
+    padding: 20px;
+    background: #111827;
+    border-bottom: 2px solid #ff7ab6;
+  }
+  header h1 {
+    margin: 0;
+    font-size: 26px;
+    color: #ff7ab6;
+  }
+  .container {
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 0 20px;
+  }
+  label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+  }
+  textarea {
+    width: 100%;
+    min-height: 120px;
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    font-size: 16px;
+    resize: vertical;
+  }
+  .output {
+    background: rgba(255,255,255,0.05);
+    padding: 12px;
+    border-radius: 10px;
+    min-height: 120px;
+    margin-top: 12px;
+    white-space: pre-wrap;
+  }
+  button {
+    margin-top: 12px;
+    padding: 10px 14px;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    background: linear-gradient(90deg,#ff7ab6,#7ad1ff);
+    color: #111827;
+  }
+  .buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 12px;
+  }
+  footer {
+    text-align: center;
+    margin-top: 30px;
+    color: #9ca3af;
+    font-size: 13px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Furry Sound Translator 🐾</h1>
+  <p>Type normal text, get cute furry sounds!</p>
+</header>
+
+<div class="container">
+  <label for="input">Enter Text</label>
+  <textarea id="input" placeholder="Type something like: Hello friend!"></textarea>
+
+  <div class="buttons">
+    <button id="translateBtn">Translate</button>
+    <button id="copyBtn">Copy Output</button>
+    <button id="clearBtn">Clear</button>
+  </div>
+
+  <label>Furry Sound Output</label>
+  <div id="output" class="output"></div>
+</div>
+
+<footer>
+  Made with 🐾 for all furry enthusiasts
+</footer>
+
+<script>
+const inputEl = document.getElementById('input');
+const outputEl = document.getElementById('output');
+const translateBtn = document.getElementById('translateBtn');
+const copyBtn = document.getElementById('copyBtn');
+const clearBtn = document.getElementById('clearBtn');
+
+translateBtn.addEventListener('click', ()=> {
+  const text = inputEl.value;
+  outputEl.textContent = translateToFurry(text);
+});
+
+copyBtn.addEventListener('click', ()=> {
+  if(outputEl.textContent.trim() !== '') {
+    navigator.clipboard.writeText(outputEl.textContent);
+    copyBtn.textContent = 'Copied!';
+    setTimeout(()=> copyBtn.textContent='Copy Output', 1000);
+  }
+});
+
+clearBtn.addEventListener('click', ()=> {
+  inputEl.value = '';
+  outputEl.textContent = '';
+});
+
+function translateToFurry(text){
+  if(!text) return '';
+  const map = {
+    A:'frauuu', B:'brrp', C:'ckrr', D:'drrr', E:'meeeh', F:'fff~', G:'gruu',
+    H:'haa~', I:'iiiii~', J:'jruu', K:'kraa', L:'lllu~', M:'mrrp', N:'nnya',
+    O:'owuuu', P:'pwup', Q:'quuu~', R:'rrrau', S:'sssu~', T:'tchi', U:'uwuuuu',
+    V:'vrru', W:'wuff', X:'ksuu', Y:'yiiip', Z:'zzzuu'
+  };
+  let output = '';
+  for(const char of text.toUpperCase()){
+    if(map[char]) output += map[char] + ' ';
+    else output += char; // keep spaces/punctuation
+  }
+  return output.trim();
+}
+</script>
+
+</body>
+</html>
